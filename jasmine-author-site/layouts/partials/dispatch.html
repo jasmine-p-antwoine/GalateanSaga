@@ -1,0 +1,4 @@
+<aside class="dispatch">
+<div><small>THE GALATEAN DISPATCH</small>
+<p>{{ if .IsHome }}Get letters from Jasmine, stories from the archives and news of upcoming releases.{{ else if eq .Section "music" }}Hear about new songs and the stories behind them.{{ else if eq .Section "books" }}Keep exploring the world of {{ .Title }} with Jasmine’s letters from the archives.{{ else }}Get a letter when the next December Chronicle arrives.{{ end }}</p></div>
+{{ partial "join.html" . }}</aside>

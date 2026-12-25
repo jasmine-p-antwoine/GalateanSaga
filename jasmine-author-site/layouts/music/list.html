@@ -1,0 +1,7 @@
+{{ define "main" }}
+<div class="gs"><small>THE GALATEAN SAGA</small><h1>{{ .Title }}</h1><p>{{ .Description }}</p>
+{{ $annual := eq .Section "december-chronicles" }}
+{{ range (where site.RegularPages "Section" "music").ByDate.Reverse }}
+{{ if or (not $annual) .Params.edition }}{{ partial "release.html" . }}{{ end }}{{ end }}
+{{ if $annual }}<a class="release" href="{{ relref . "/books/the-spacer" }}"><img src="/images/the-spacer-cover.jpg" alt=""><span><small>DECEMBER CHRONICLES 01 · 2025 · NOVELLA</small><strong>The Spacer</strong>Explore the novella →</span></a>{{ end }}
+{{ partial "dispatch.html" . }}</div>{{ end }}

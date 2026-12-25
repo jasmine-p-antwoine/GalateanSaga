@@ -1,0 +1,65 @@
+{{ define "main" }}
+{{ $tracks := index site.Data.albums .Params.album }}
+{{ $base := .Params.media }}
+{{ if hugo.IsServer }}{{ with site.Params.previewmedia }}{{ $base = printf "%s%s/" . $.Params.album }}{{ else }}{{ $base = printf "/listen/%s/" .Params.album }}{{ end }}{{ end }}
+{{ $preview := and hugo.IsServer site.Params.previewpass (eq .Params.album "res-publica-galatea") }}
+{{ $host := strings.TrimSuffix "/" (default "" .Params.mediahost) }}
+{{ $downloads := .Params.downloads }}
+{{ if and $host (not $preview) }}
+{{ $base = printf "%s/music/%s/" $host .Params.album }}
+{{ $downloads = $base }}
+{{ end }}
+{{ if $preview }}{{ $downloads = printf "/downloads/%s/" .Params.album }}{{ end }}
+<article class="gs">
+<a href="/music/">Music</a> &nbsp; / &nbsp; <a href="/december-chronicles/">December Chronicles {{ .Params.edition }}</a>
+<div class="record"><img src="{{ .Params.cover }}" alt="{{ .Title }} album cover">
+<div><small>{{ .Date.Format "2 January 2006" }} · {{ len $tracks }} TRACKS</small><h1>{{ .Title }}</h1>
+<p>{{ .Params.artist }}</p>
+{{ if $base }}<button id="startLP" hidden>▶ Play album</button>{{ end }}
+{{ if or $preview .Params.subscriberurl }}<button hidden class="bundle" id="bundle" aria-haspopup="dialog">↓ Download complete album <span>Subscribers only</span></button>{{ end }}
+{{ $booklet := .Params.booklet }}
+{{ $lyrics := .Params.lyricbook }}
+{{ if and $host (not $preview) }}
+{{ with .Params.bookletfile }}{{ $booklet = printf "%s/booklets/%s" $host . }}{{ end }}
+{{ with .Params.lyricfile }}{{ $lyrics = printf "%s/booklets/%s" $host . }}{{ end }}
+{{ end }}
+{{ if $preview }}
+{{ $booklet = "/booklets/Res_Publica_Galatea_Illustrated_2271.pdf" }}
+{{ $lyrics = "/booklets/Res_Publica_Galatea_Lyric_Book.pdf" }}
+{{ end }}
+{{ with $booklet }}<div class="edition"><a href="{{ . }}" target="_blank" rel="noopener">Illustrated booklet ↗</a><span>Verse Edition 2271 · 24 pages</span><a download href="{{ . }}">↓ Download PDF</a></div>{{ end }}
+{{ with $lyrics }}<div class="edition"><a href="{{ . }}" target="_blank" rel="noopener">The lyrics ↗</a><span>16 songs and both covers · 36 pages</span><a download href="{{ . }}">↓ Download PDF</a></div>{{ end }}
+</div></div>
+{{ .Content }}
+<h2>Tracklist</h2>
+{{ if $base }}<div id="deck" hidden>
+<strong id="track" aria-live="polite"></strong>
+<div><button id="back" aria-label="Previous track">❮</button><audio controls controlslist="nodownload" preload="none" aria-label="Album player"></audio><button id="forward" aria-label="Next track">❯</button></div>
+<span id="statusLP" role="status"></span></div>{{ end }}
+{{ range $i,$t := $tracks }}
+<div class="cut">
+<div>{{ if $base }}<a class="listen" href="{{ $base }}{{ .file }}">{{ printf "%02d" (add $i 1) }} · {{ .title }}</a>{{ else }}<strong>{{ printf "%02d" (add $i 1) }} · {{ .title }}</strong>{{ end }}<time>{{ .length }}</time></div>
+{{ if $downloads }}<a class="save-song" href="{{ $downloads }}{{ .file }}" download="{{ printf "%02d - %s.mp3" (add $i 1) .title }}" aria-label="Download {{ .title }} MP3" data-title="{{ .title }}">↓ Download MP3</a>{{ end }}
+<details><summary>Listening notes</summary>{{ .notes | markdownify }}</details>
+<details><summary>Lyrics</summary><div class="words">{{ .lyrics }}</div></details>
+</div>{{ end }}
+{{ if $base }}<script src="/album.js" defer></script>{{ end }}
+{{ partial "dispatch.html" . }}
+<div id="downloadResult" role="status"></div>
+<dialog id="gift" aria-labelledby="gift-title">
+<form method="dialog"><button autofocus aria-label="Close dialog">×</button></form>
+<header><img src="{{ .Params.cover }}" alt=""><div><small>{{ .Title }}</small><h2 id="gift-title"></h2></div></header>
+<div id="oneSong">
+<p>This song is yours to keep. If it made you curious about the people who sing it, I’d love to send you their stories.</p>
+<a id="saveFile" class="gift-action" download>↓ Download MP3</a>
+</div>
+<div id="allSongs" hidden>
+<p>Subscribers to <em>The Galatean Dispatch</em> get all {{ len $tracks }} songs and the cover art in one ZIP. You can also download each song separately for free.</p>
+{{ if $preview }}<div class="preview-only">Local preview · No subscription required for this test
+<form data-checksum="1e39305c476eda1d19936fbca9d363469052c97845d7697688a75b73c2b54c5c" method="post" action="http://127.0.0.1:1328/album"><input type="hidden" name="pass" value="{{ site.Params.previewpass }}"><button type="submit">Test subscriber download · ZIP</button><div role="status"></div></form></div>
+{{ else }}{{ with .Params.subscriberurl }}<a class="gift-action" href="{{ . }}">Already subscribed? Get the album ↗</a>{{ end }}{{ end }}
+</div>
+<section class="invitation">{{ partial "join.html" . }}
+<p>Stories, music and letters from Jasmine P. Antwoine. Sign up on Substack. Unsubscribe anytime.</p></section>
+</dialog><script defer src="/gift.js"></script>
+</article>{{ end }}

@@ -1,10 +1,11 @@
 {{ define "main" }}
 <section class="hero">
     <div class="hero-content">
+        {{ with site.GetPage "/music/res-publica-galatea" }}{{ partial "release.html" . }}{{ end }}
         <!-- Audiobook Announcement Banner -->
         <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 2rem; border-radius: 12px; margin-bottom: 3rem; box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);">
             <div style="display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; justify-content: center; margin-bottom: 1.5rem;">
-                <img src="/images/Audiobook_The_Spacer_Promo.PNG" alt="The Spacer Audiobook" style="max-width: 200px; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.3);">
+                <img src="/images/Audiobook_The_Spacer_Promo.png" alt="The Spacer Audiobook" style="max-width: 200px; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.3);">
                 <div style="flex: 1; min-width: 300px; text-align: left;">
                     <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem; color: #fff;">🎧 NEW: Audiobook Now Available!</h2>
                     <p style="font-size: 1.2rem; margin-bottom: 1rem; color: #e2e8f0;">Experience The Spacer narrated by Daryl Branson</p>
@@ -43,4 +44,5 @@
         </div>
     </div>
 </section>
+{{ partial "dispatch.html" . }}
 {{ end }}
