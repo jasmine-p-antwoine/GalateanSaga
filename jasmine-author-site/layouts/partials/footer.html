@@ -2,8 +2,10 @@
     <div class="container">
         <p style="margin-bottom:1rem">{{ partial "join.html" . }}</p>
         <p style="color: #888; margin: 0;">
-            Copyright © {{ now.Year }} • Powered by <a href="https://github.com/m03315/nomad-tech" target="_blank" style="color: #00d4ff; text-decoration: none;">nomad-tech</a>(<a href="https://gohugo.io" target="_blank" style="color: #00d4ff; text-decoration: none;">Hugo</a>) • 
-            Made by <a href="https://github.com/m03315" target="_blank" style="color: #9d50bb; text-decoration: none;">{{ .Site.Params.author }}</a>
+            Copyright © {{ now.Year }} • Powered by <a href="https://github.com/m03315/nomad-tech" target="_blank" style="color: #00d4ff; text-decoration: none;">nomad-tech</a> (<a href="https://gohugo.io" target="_blank" style="color: #00d4ff; text-decoration: none;">Hugo</a>) •
+            Made by <a href="/about/" style="color: #c6abff; text-decoration: none;">{{ .Site.Params.author }}</a>
         </p>
     </div>
+        <details style="margin:1rem auto;max-width:48rem;color:#c5d5ef"><summary style="cursor:pointer">Site statistics</summary>
+        <p>We count page views, broad referral sources, listening journeys, playback milestones, downloads and newsletter link clicks. The Observatory keeps daily totals for up to 30 days. It uses no analytics cookies or visitor IDs. We do not save IP addresses in the statistics database. Hosting providers process network requests to deliver the site. The counter respects Global Privacy Control and Do Not Track.</p></details>
 </footer>

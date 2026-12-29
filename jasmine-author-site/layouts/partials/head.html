@@ -6,4 +6,7 @@
 {{ $jsMin := $js | resources.Minify | resources.Fingerprint }}
 <script src="{{ $jsMin.RelPermalink }}" integrity="{{ $jsMin.Data.Integrity }}" defer></script>
 <link rel="stylesheet" href="/galatea.css">
+{{ if and hugo.IsProduction (not hugo.IsServer) (not (hasPrefix site.BaseURL "http://127.")) }}
+<script defer src="/observe.js" data-endpoint="https://observatory.thegalateansaga.com/event"></script>
+{{ end }}
 {{ with .Params.cover }}<meta property="og:image" content="{{ . | absURL }}"><meta name="twitter:image" content="{{ . | absURL }}"><link rel="canonical" href="{{ $.Permalink }}">{{ end }}

@@ -1,48 +1,29 @@
 {{ define "main" }}
-<section class="hero">
-    <div class="hero-content">
-        {{ with site.GetPage "/music/res-publica-galatea" }}{{ partial "release.html" . }}{{ end }}
-        <!-- Audiobook Announcement Banner -->
-        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 2rem; border-radius: 12px; margin-bottom: 3rem; box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);">
-            <div style="display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; justify-content: center; margin-bottom: 1.5rem;">
-                <img src="/images/Audiobook_The_Spacer_Promo.png" alt="The Spacer Audiobook" style="max-width: 200px; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.3);">
-                <div style="flex: 1; min-width: 300px; text-align: left;">
-                    <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem; color: #fff;">🎧 NEW: Audiobook Now Available!</h2>
-                    <p style="font-size: 1.2rem; margin-bottom: 1rem; color: #e2e8f0;">Experience The Spacer narrated by Daryl Branson</p>
-                </div>
-            </div>
-            
-            <!-- Audio Sample Player -->
-            <div style="background: rgba(0,0,0,0.2); padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem;">
-                <p style="color: #fff; font-weight: bold; margin-bottom: 0.5rem;">🎙️ Listen to a Sample:</p>
-                <audio controls style="width: 100%; max-width: 500px;">
-                    <source src="/audio/spacer-sample.mp3" type="audio/mpeg">
-                    Your browser does not support the audio element.
-                </audio>
-            </div>
-            
-            <div style="text-align: center;">
-                <a href="https://www.amazon.com/dp/B0GGDMNK29" class="btn btn-primary" style="background: #fff; color: #667eea; font-weight: bold; display: inline-block; padding: 1rem 2rem; font-size: 1.1rem;">Listen on Audible</a>
-            </div>
-        </div>
-
-        <h1 style="font-size: 4rem; margin-bottom: 1rem;">The Galatean Saga</h1>
-        <p style="font-size: 1.5rem; font-style: italic; margin-bottom: 2rem; color: #a78bfa;">The story of a wound that never heals, and the weapon that grew around it.</p>
-        
-        <p style="font-size: 1.2rem; line-height: 1.8; max-width: 900px; margin: 0 auto 3rem;">
-            An epic multi-generational science fiction saga exploring the rise and fall of those who shaped history. The weight of knowledge and legacy, passed down across generations. The search for truth—and the dangers hidden within it. The collision between humanity and something far greater.
-        </p>
-        
-        <p style="font-size: 1.1rem; line-height: 1.8; max-width: 900px; margin: 0 auto 3rem;">
-            In a universe where consciousness itself is networked through "the Verse," where does individuality end and collective identity begin? What does it mean to be human when your thoughts are never truly your own?
-        </p>
-        
-        <div class="cta-buttons">
-            <a href="https://www.amazon.com/dp/B0GGDMNK29" class="btn btn-primary">🎧 Listen to The Spacer</a>
-            <a href="{{ .Site.BaseURL }}books/the-spacer/" class="btn btn-secondary">Read The Spacer</a>
-            <a href="{{ .Site.BaseURL }}portfolio/" class="btn btn-secondary">Explore the Universe</a>
-        </div>
-    </div>
+<div class="gs saga-home">
+<header class="saga-intro">
+<small>Science fiction by Jasmine P. Antwoine</small>
+<h1>The Galatean Saga</h1>
+<p>The story of a wound that never heals, and the weapon that grew around it.</p>
+<blockquote class="saga-motto">“The question is not what you look at — but how you look and whether you see.”<cite>Henry David Thoreau · Journal, 5 August 1851</cite></blockquote>
+</header>
+<div role="navigation" class="saga-doors" aria-label="Explore the Saga">
+<a href="/portfolio/">Read<span>Books and novellas</span></a>
+<a href="/music/">Listen<span>Music of Galatea</span></a>
+<a href="/lore/">Explore<span>Universe Archives</span></a>
+<a href="/posts/">Discover<span>Behind the stories</span></a>
+</div>
+{{ with site.GetPage "/music/res-publica-galatea" }}{{ partial "release.html" . }}{{ end }}
+<p class="story-link"><a href="/posts/what-does-the-future-sound-like/">Behind the album · What Does the Future Sound Like? →</a></p>
+<section class="record home-reader">
+<a href="/books/the-spacer/"><img loading="lazy" src="/images/TheSpacerAudiobookJasminePAntwoine.jpg" alt="The Spacer audiobook"></a>
+<div><small>December Chronicles 01 · Audiobook</small>
+<h2>The Spacer</h2><p>Narrated by Daryl Branson</p>
+<audio controls preload="none" aria-label="Listen to a sample of The Spacer" src="/audio/spacer-sample.mp3"></audio>
+<a href="/books/the-spacer/">Read about the novella</a> &nbsp; · &nbsp; <a href="https://www.amazon.com/dp/B0GGDMNK29">Listen on Audible ↗</a></div>
 </section>
+<section><h2>Inside the Verse</h2>
+<p>When consciousness itself is networked through the Verse, where does individuality end and collective identity begin? What does it mean to be human when your thoughts are never truly your own?</p>
+<a href="/lore/lexicon/verse-the/">Open the archive entry for the Verse →</a></section>
 {{ partial "dispatch.html" . }}
-{{ end }}
+</div>{{ end }}
+

@@ -31,19 +31,21 @@
 {{ with $lyrics }}<div class="edition"><a href="{{ . }}" target="_blank" rel="noopener">The lyrics ↗</a><span>16 songs and both covers · 36 pages</span><a download href="{{ . }}">↓ Download PDF</a></div>{{ end }}
 </div></div>
 {{ .Content }}
-<h2>Tracklist</h2>
+<p><a href="/posts/what-does-the-future-sound-like/">Read the story behind the album →</a></p>
+{{ if and $base (eq .Params.album "res-publica-galatea") }}{{ partial "journeys.html" . }}{{ end }}
+<h2 id="queueTitle" aria-live="polite">Tracklist</h2>
 {{ if $base }}<div id="deck" hidden>
 <strong id="track" aria-live="polite"></strong>
 <div><button id="back" aria-label="Previous track">❮</button><audio controls controlslist="nodownload" preload="none" aria-label="Album player"></audio><button id="forward" aria-label="Next track">❯</button></div>
 <span id="statusLP" role="status"></span></div>{{ end }}
-{{ range $i,$t := $tracks }}
+<div id="queue">{{ range $i,$t := $tracks }}
 <div class="cut">
 <div>{{ if $base }}<a class="listen" href="{{ $base }}{{ .file }}">{{ printf "%02d" (add $i 1) }} · {{ .title }}</a>{{ else }}<strong>{{ printf "%02d" (add $i 1) }} · {{ .title }}</strong>{{ end }}<time>{{ .length }}</time></div>
 {{ if $downloads }}<a class="save-song" href="{{ $downloads }}{{ .file }}" download="{{ printf "%02d - %s.mp3" (add $i 1) .title }}" aria-label="Download {{ .title }} MP3" data-title="{{ .title }}">↓ Download MP3</a>{{ end }}
 <details><summary>Listening notes</summary>{{ .notes | markdownify }}</details>
 <details><summary>Lyrics</summary><div class="words">{{ .lyrics }}</div></details>
 </div>{{ end }}
-{{ if $base }}<script src="/album.js" defer></script>{{ end }}
+</div>{{ if $base }}<script src="/album.js" defer></script>{{ end }}
 {{ partial "dispatch.html" . }}
 <div id="downloadResult" role="status"></div>
 <dialog id="gift" aria-labelledby="gift-title">

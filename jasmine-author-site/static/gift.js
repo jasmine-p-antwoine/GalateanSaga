@@ -78,6 +78,7 @@ document.addEventListener('click', async event => {
    a.download=link.download || link.pathname.split('/').pop();
    a.href=URL.createObjectURL(await result.blob());
    a.click();
+   document.dispatchEvent(new CustomEvent('galatea-saved',{detail:link.href}));
    setTimeout(()=>URL.revokeObjectURL(a.href),60000);
    status.textContent='';
  } catch {

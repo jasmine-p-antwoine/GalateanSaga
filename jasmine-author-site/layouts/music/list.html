@@ -4,4 +4,5 @@
 {{ range (where site.RegularPages "Section" "music").ByDate.Reverse }}
 {{ if or (not $annual) .Params.edition }}{{ partial "release.html" . }}{{ end }}{{ end }}
 {{ if $annual }}<a class="release" href="{{ relref . "/books/the-spacer" }}"><img src="/images/the-spacer-cover.jpg" alt=""><span><small>DECEMBER CHRONICLES 01 · 2025 · NOVELLA</small><strong>The Spacer</strong>Explore the novella →</span></a>{{ end }}
+<p class="saga-motto">Listen carefully.<br>There is always another side to the story.</p>
 {{ partial "dispatch.html" . }}</div>{{ end }}

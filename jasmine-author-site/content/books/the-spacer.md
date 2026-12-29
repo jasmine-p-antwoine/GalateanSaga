@@ -1,6 +1,6 @@
 ---
 title: "The Spacer"
-date: 2024-12-15
+date: 2025-12-04
 draft: false
 ---
 
@@ -11,7 +11,7 @@ draft: false
 ## A December Chronicles Novella
 
 **Genre:** Science Fiction | Psychological Thriller  
-**Series:** The Galatean Saga: December Chronicles 0I  
+**Series:** The Galatean Saga: December Chronicles 01  
 **Publication Date:** 4 December 2025  
 **Length:** Novella (~35,000 words)
 
@@ -72,7 +72,7 @@ Narrated by Daryl Branson
 
 ## About the December Chronicles
 
-*The Spacer* is part of the **December Chronicles**, a companion series to the main Galatean Saga. These novellas explore critical moments and perspectives that shape the larger narrative of humanity's transformation across generations.
+*The Spacer* is part of the **December Chronicles**, a companion series to the main Galatean Saga. These annual releases explore critical moments and perspectives that shape the larger narrative of humanity's transformation across generations.
 
 **The December Chronicles** can be read standalone or as entry points into the broader Galatean universe.
 

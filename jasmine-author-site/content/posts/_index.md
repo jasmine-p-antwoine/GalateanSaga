@@ -4,7 +4,7 @@ date: 2025-12-28
 draft: false
 ---
 
-## The Galatean Chronicles
+# The Galatean Chronicles
 
 Explore behind-the-scenes insights, worldbuilding deep dives, writing updates, and musings about The Galatean Saga universe.
 

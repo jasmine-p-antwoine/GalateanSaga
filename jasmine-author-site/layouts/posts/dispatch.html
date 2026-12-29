@@ -1,0 +1,8 @@
+{{ define "main" }}
+<article class="gs story">
+<a href="/posts/">The Galatean Chronicles</a> &nbsp; / &nbsp; <time>{{ .Date.Format "2 January 2006" }}</time>
+<h1>{{ .Title }}</h1>
+<a class="sleeve" href="/music/res-publica-galatea/"><img src="{{ .Params.cover }}" alt="Listen to Res Publica Galatea"></a>
+{{ .Content }}
+{{ partial "dispatch.html" . }}
+</article>{{ end }}
